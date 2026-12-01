@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox: demo shop</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:0 auto;padding:20px;color:#1f1e1d}
+  nav a{margin-right:14px}
+  button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #c96442;background:#c96442;color:#fff;cursor:pointer}
+  .box{border:1px solid #ddd;border-radius:10px;padding:14px;margin:16px 0}
+</style>
+</head>
+<body>
+<h1>Demo shop</h1>
+<p>A safe practice page for the agent. Nothing here is real.</p>
+<nav>
+  <a href="form.html">Contact form</a>
+  <a href="todo.html">To-do list</a>
+</nav>
+<div class="box">
+  <h2>Practice mug</h2>
+  <p>Price: 9 euro (pretend)</p>
+  <button id="add" type="button">Add to cart</button>
+  <p>Items in cart: <strong id="count">0</strong></p>
+  <button id="reset" type="button" style="background:#fff;color:#1f1e1d;border-color:#999">Empty cart</button>
+</div>
+<script>
+  let n = 0;
+  const out = document.getElementById("count");
+  document.getElementById("add").addEventListener("click", () => { n++; out.textContent = n; });
+  document.getElementById("reset").addEventListener("click", () => { n = 0; out.textContent = n; });
+</script>
+</body>
+</html>

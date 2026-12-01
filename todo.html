@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox: to-do list</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;max-width:560px;margin:0 auto;padding:20px;color:#1f1e1d}
+  input{font:inherit;padding:8px;border:1px solid #bbb;border-radius:8px;width:65%}
+  button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #c96442;background:#c96442;color:#fff;cursor:pointer}
+  li{margin:8px 0}
+  li.done span{text-decoration:line-through;color:#888}
+</style>
+</head>
+<body>
+<p><a href="index.html">← Back to the shop</a></p>
+<h1>To-do list</h1>
+<form id="f">
+  <input id="task" type="text" placeholder="New task" aria-label="New task">
+  <button type="submit">Add task</button>
+</form>
+<ul id="list"></ul>
+<script>
+  const list = document.getElementById("list");
+  document.getElementById("f").addEventListener("submit", e => {
+    e.preventDefault();
+    const box = document.getElementById("task");
+    const text = box.value.trim();
+    if (!text) return;
+    const li = document.createElement("li");
+    const span = document.createElement("span"); span.textContent = text;
+    const done = document.createElement("button"); done.type = "button"; done.textContent = "Done";
+    done.addEventListener("click", () => li.classList.toggle("done"));
+    li.append(span, " ", done);
+    list.appendChild(li);
+    box.value = "";
+  });
+</script>
+</body>
+</html>
